@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#084C61">
+  <title>Auto Econ — Criar conta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body data-page="cadastro">
+  <main class="mobile-container">
+    <header class="hero-header">
+      <div class="brand-badge">
+        <span class="brand-title">Auto<br>econ</span>
+        <span class="brand-subtitle">VISÃO & ECONOMIA</span>
+      </div>
+      <h1 class="welcome-title">Vamos começar.</h1>
+    </header>
+
+    <section class="login-body">
+      <div class="form-intro">
+        <h2>Crie sua conta</h2>
+        <p>Leva menos de um minuto.</p>
+      </div>
+
+      <form id="cadastro-form">
+        <div id="msg" class="msg" role="alert"></div>
+
+        <div class="input-group">
+          <label for="nome">Nome ou Nome Fantasia</label>
+          <input type="text" id="nome" placeholder="Seu nome ou empresa" autocomplete="name" required>
+        </div>
+
+        <div class="input-group">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" placeholder="voce@exemplo.com" autocomplete="email" required>
+        </div>
+
+        <div class="input-group">
+          <label for="senha">Senha</label>
+          <input type="password" id="senha" placeholder="Mínimo de 6 caracteres" minlength="6" autocomplete="new-password" required>
+        </div>
+
+        <div class="input-group">
+          <label for="senha2">Confirmar senha</label>
+          <input type="password" id="senha2" placeholder="Repita a senha" minlength="6" autocomplete="new-password" required>
+        </div>
+
+        <button type="submit" class="btn-primary"><span>✓</span> Criar conta</button>
+      </form>
+
+      <footer class="login-footer">
+        <p>Já tem uma conta? <a href="index.html" class="create-link">Entrar</a></p>
+        <span class="security-note">🔒 Seus dados estão protegidos</span>
+      </footer>
+    </section>
+  </main>
+  <script src="./js/app.js"></script>
+</body>
+</html>

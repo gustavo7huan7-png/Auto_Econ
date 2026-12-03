@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#084C61">
+  <title>Auto Econ — Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body data-page="login">
+  <main class="mobile-container">
+    <header class="hero-header">
+      <div class="brand-badge">
+        <span class="brand-title">Auto<br>econ</span>
+        <span class="brand-subtitle">VISÃO & ECONOMIA</span>
+      </div>
+      <h1 class="welcome-title">Vamos rodar.</h1>
+    </header>
+
+    <section class="login-body">
+      <div class="form-intro">
+        <h2>Entre na sua conta</h2>
+        <p>Bom ter você por aqui de novo.</p>
+      </div>
+
+      <form id="login-form" class="login-form">
+        <div id="msg" class="msg" role="alert"></div>
+
+        <div class="input-group">
+          <label for="email">E-mail ou Nome Fantasia</label>
+          <input type="text" id="email" name="email" placeholder="Seu e-mail ou empresa" autocomplete="username" required>
+        </div>
+
+        <div class="input-group">
+          <label for="senha">Senha</label>
+          <div class="password-wrapper">
+            <input type="password" id="senha" name="senha" placeholder="Digite sua senha" autocomplete="current-password" required>
+            <button type="button" id="toggle-senha" class="toggle-password" aria-label="Mostrar ou ocultar senha">👁️</button>
+          </div>
+          <a href="#" class="forgot-link">Esqueci minha senha</a>
+        </div>
+
+        <button type="submit" class="btn-primary"><span>→</span> Entrar</button>
+      </form>
+
+      <footer class="login-footer">
+        <p>Ainda não tem uma conta? <a href="cadastrar.html" class="create-link">Criar Conta</a></p>
+        <span class="security-note">🔒 Seus dados estão protegidos</span>
+      </footer>
+    </section>
+  </main>
+  <script src="./js/app.js"></script>
+</body>
+</html>
