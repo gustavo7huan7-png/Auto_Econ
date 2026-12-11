@@ -191,7 +191,13 @@ async function paginaVeiculos() {
   carregar();
 }
 
-/* ---------- detalhes do veículo + abastecimentos ---------- */
+/* ---------- detalhes do veículo + abastecimentos + manutenções ---------- */
+const TIPOS_MANUTENCAO = [
+  'Troca de óleo',
+  'Troca de pastilha de freio dianteira',
+  'Troca de lona de freio traseira',
+  'Troca de pneu',
+];
 async function paginaDetalhes() {
   const id = new URLSearchParams(location.search).get('id');
   if (!id) { location.href = 'veiculos.html'; return; }
@@ -242,6 +248,39 @@ async function paginaDetalhes() {
             : '<div class="vazio">Nenhum abastecimento registrado ainda.</div>'
         }
       </div>
+      <div class="section-title"><span>Registro de manutenção</span></div>
+      <div class="card">
+        <form id="manut-form">
+          <div id="msg-manut" class="msg"></div>
+          <div class="form-grid">
+            <div class="input-group"><label for="m-tipo">Tipo de manutenção</label>
+              <select id="m-tipo" required>
+                <option value="">Selecione…</option>
+                ${TIPOS_MANUTENCAO.map((t) => `<option>${t}</option>`).join('')}
+              </select></div>
+            <div class="input-group"><label for="m-data">Data</label><input id="m-data" type="date" required value="${hoje()}"></div>
+            <div class="input-group"><label for="m-valor">Valor (R$)</label><input id="m-valor" type="number" step="0.01" min="0" inputmode="decimal" required placeholder="Ex.: 180,00"></div>
+            <div class="input-group"><label for="m-obs">Observação</label><input id="m-obs" maxlength="500" placeholder="Opcional"></div>
+          </div>
+          <button class="btn-primary" type="submit">Registrar manutenção</button>
+        </form>
+      </div>
+
+      <div class="section-title"><span>Histórico de manutenções</span></div>
+      <div class="card">
+        ${
+          v.lista_manutencoes.length
+            ? v.lista_manutencoes
+                .map(
+                  (m) => `<div class="lista-item">
+                    <div><strong>${esc(m.tipo)}</strong><div class="detalhe">${dataBR(m.data)}${m.observacao ? ' · ' + esc(m.observacao) : ''}</div></div>
+                    <div style="text-align:right"><strong>${brl(m.valor)}</strong><br><button class="btn-danger" data-del-manut="${m.id}">Excluir</button></div>
+                  </div>`
+                )
+                .join('')
+            : '<div class="vazio">Nenhuma manutenção registrada ainda.</div>'
+        }
+      </div>
       <p style="text-align:center;margin-top:24px"><button class="btn-danger" id="btn-excluir-veiculo">Excluir este veículo</button></p>`;
 
     $('#abast-form').addEventListener('submit', async (e) => {
@@ -266,6 +305,32 @@ async function paginaDetalhes() {
       b.addEventListener('click', async () => {
         if (!confirm('Excluir este abastecimento?')) return;
         await api('/abastecimentos/' + b.dataset.del, { method: 'DELETE' });
+        carregar();
+      })
+    );
+
+    $('#manut-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await api(`/veiculos/${encodeURIComponent(id)}/manutencoes`, {
+          method: 'POST',
+          body: {
+            tipo: $('#m-tipo').value,
+            data: $('#m-data').value,
+            valor: parseFloat($('#m-valor').value),
+            observacao: $('#m-obs').value,
+          },
+        });
+        carregar();
+      } catch (err) {
+        mensagem($('#msg-manut'), 'erro', err.message);
+      }
+    });
+
+    document.querySelectorAll('[data-del-manut]').forEach((b) =>
+      b.addEventListener('click', async () => {
+        if (!confirm('Excluir este registro de manutenção?')) return;
+        await api('/manutencoes/' + b.dataset.delManut, { method: 'DELETE' });
         carregar();
       })
     );

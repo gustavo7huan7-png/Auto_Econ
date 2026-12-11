@@ -35,5 +35,16 @@ CREATE TABLE IF NOT EXISTS abastecimentos (
   criado_em TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+CREATE TABLE IF NOT EXISTS manutencoes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  veiculo_id INTEGER NOT NULL REFERENCES veiculos(id) ON DELETE CASCADE,
+  tipo TEXT NOT NULL,
+  data TEXT NOT NULL,
+  valor REAL NOT NULL,
+  observacao TEXT NOT NULL DEFAULT '',
+  criado_em TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_manut_veiculo ON manutencoes(veiculo_id);
 CREATE INDEX IF NOT EXISTS idx_veiculos_usuario ON veiculos(usuario_id);
 CREATE INDEX IF NOT EXISTS idx_abast_veiculo ON abastecimentos(veiculo_id);

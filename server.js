@@ -122,7 +122,8 @@ app.get('/api/veiculos/:id', auth, (req, res) => {
   const v = meuVeiculo(req.params.id, req.usuarioId);
   if (!v) return res.status(404).json({ erro: 'Veículo não encontrado.' });
   const abastecimentos = db.prepare('SELECT * FROM abastecimentos WHERE veiculo_id = ? ORDER BY data DESC, id DESC').all(v.id);
-  res.json({ ...resumoVeiculo(v), lista_abastecimentos: abastecimentos });
+  const manutencoes = db.prepare('SELECT * FROM manutencoes WHERE veiculo_id = ? ORDER BY data DESC, id DESC').all(v.id);
+  res.json({ ...resumoVeiculo(v), lista_abastecimentos: abastecimentos, lista_manutencoes: manutencoes });
 });
 
 app.delete('/api/veiculos/:id', auth, (req, res) => {
@@ -150,6 +151,34 @@ app.delete('/api/abastecimentos/:id', auth, (req, res) => {
     .prepare(`DELETE FROM abastecimentos WHERE id = ? AND veiculo_id IN (SELECT id FROM veiculos WHERE usuario_id = ?)`)
     .run(req.params.id, req.usuarioId);
   if (!r.changes) return res.status(404).json({ erro: 'Abastecimento não encontrado.' });
+  res.json({ ok: true });
+});
+
+/* ---------- manutenções ---------- */
+const TIPOS_MANUTENCAO = [
+  'Troca de óleo',
+  'Troca de pastilha de freio dianteira',
+  'Troca de lona de freio traseira',
+  'Troca de pneu',
+];
+
+app.post('/api/veiculos/:id/manutencoes', auth, (req, res) => {
+  const v = meuVeiculo(req.params.id, req.usuarioId);
+  if (!v) return res.status(404).json({ erro: 'Veículo não encontrado.' });
+  const { tipo, data, valor, observacao } = req.body || {};
+  if (!TIPOS_MANUTENCAO.includes(tipo)) return res.status(400).json({ erro: 'Escolha um tipo de manutenção válido.' });
+  if (!data || !/^\d{4}-\d{2}-\d{2}$/.test(data) || !(valor >= 0))
+    return res.status(400).json({ erro: 'Informe data e valor válidos.' });
+  db.prepare('INSERT INTO manutencoes (veiculo_id, tipo, data, valor, observacao) VALUES (?, ?, ?, ?, ?)')
+    .run(v.id, tipo, data, valor, String(observacao || '').trim().slice(0, 500));
+  res.status(201).json({ ok: true });
+});
+
+app.delete('/api/manutencoes/:id', auth, (req, res) => {
+  const r = db
+    .prepare(`DELETE FROM manutencoes WHERE id = ? AND veiculo_id IN (SELECT id FROM veiculos WHERE usuario_id = ?)`)
+    .run(req.params.id, req.usuarioId);
+  if (!r.changes) return res.status(404).json({ erro: 'Manutenção não encontrada.' });
   res.json({ ok: true });
 });
 
